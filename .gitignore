@@ -80,7 +80,7 @@ packages/graphrag-*/example_notebooks/**/cache
 web/.vinext/
 
 # Protected configuration snapshots and administrator bindings
-deploy/.settings-state/
+deploy/**/.settings-state/
 
 # Local and generated settings
 .env.*
