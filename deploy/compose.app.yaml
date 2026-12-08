@@ -1,4 +1,8 @@
 # Overlay on compose.yaml; use --profile graph. Keeps this project's existing data.
+x-infrastructure: &infrastructure
+  postgres: {condition: service_healthy}
+  redis: {condition: service_healthy}
+  neo4j: {condition: service_healthy}
 x-application: &application
   build:
     context: ..
@@ -9,7 +13,7 @@ x-application: &application
     - "host.docker.internal:host-gateway"
   user: "${WORKBENCH_UID:-1000}:${WORKBENCH_GID:-1000}"
   environment: &app-environment
-    WORKBENCH_DATABASE_URL: postgresql+psycopg://graphrag:${POSTGRES_PASSWORD}@postgres:5432/graphrag
+    WORKBENCH_DATABASE_URL: postgresql+psycopg://graphrag:${WORKBENCH_DOCKER_DB_PASSWORD:-${POSTGRES_PASSWORD}}@postgres:5432/graphrag
     WORKBENCH_REDIS_URL: redis://redis:6379/0
     WORKBENCH_NEO4J_URI: bolt://neo4j:7687
     WORKBENCH_ASSET_ROOT: /app/workbench-data/enterprise/assets
@@ -23,19 +27,33 @@ x-application: &application
   volumes:
     - ${WORKBENCH_DATA_ROOT:-../workbench-data}:/app/workbench-data
   depends_on:
-    postgres: {condition: service_healthy}
-    redis: {condition: service_healthy}
+    <<: *infrastructure
+    initialize: {condition: service_completed_successfully}
 services:
+  initialize:
+    <<: *application
+    user: "0:0"
+    environment:
+      <<: *app-environment
+      WORKBENCH_RUNTIME_OWNER: "${WORKBENCH_UID:-1000}:${WORKBENCH_GID:-1000}"
+    depends_on: *infrastructure
+    command:
+      - sh
+      - -ec
+      - |
+        chown "$${WORKBENCH_RUNTIME_OWNER}" /app/workbench-data
+        python -m alembic upgrade head
+        python -m workbench.agent.checkpoints
   api:
     <<: *application
     # Directory mount is required for atomic rename; only this project config is writable.
     volumes:
       - ${WORKBENCH_DATA_ROOT:-../workbench-data}:/app/workbench-data
       - ${WORKBENCH_CONFIG_DIR:-.}:/app/deploy
-    ports: ["127.0.0.1:8020:8010"]
+    ports: ["127.0.0.1:${WORKBENCH_API_PORT:-8020}:8010"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/api/health/ready',timeout=3)"]
-      interval: 15s
+      interval: 5s
       timeout: 5s
       retries: 5
   worker-ingestion: &worker
@@ -54,3 +72,5 @@ services:
   dispatcher:
     <<: *application
     command: ["python", "-m", "workbench.workers.dispatch"]
+volumes:
+  application-data:

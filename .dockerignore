@@ -17,3 +17,6 @@ venv
 
 # Protected configuration snapshots and administrator bindings
 **/.settings-state
+
+# Frontend development cache
+web/.vinext

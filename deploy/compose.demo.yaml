@@ -1,0 +1,20 @@
+x-model-dependency: &model-dependency
+  model-stub: {condition: service_healthy}
+services:
+  api:
+    depends_on: *model-dependency
+  worker-ingestion:
+    depends_on: *model-dependency
+  worker-query:
+    depends_on: *model-dependency
+  model-stub:
+    image: python:3.12.7-slim-bookworm
+    user: "1000:1000"
+    command: ["python", "/fixture/model_stub.py", "--host", "0.0.0.0", "--port", "8765"]
+    volumes:
+      - ../examples/agent-demo/model_stub.py:/fixture/model_stub.py:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

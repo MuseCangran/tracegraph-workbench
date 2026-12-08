@@ -36,6 +36,10 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+      - name: Install Office renderer for contract tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-impress
       - name: Install locked project dependencies
         run: bash scripts/setup_workbench.sh
       - name: Check dataset and offline business contracts

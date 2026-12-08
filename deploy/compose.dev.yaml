@@ -1,0 +1,66 @@
+# Overlay for source-mounted development. Restart workers after changing their code.
+x-python-source: &python-source
+  ../workbench:/app/workbench:ro
+x-python-development: &python-development
+  PYTHONPATH: /app:/app/packages/graphrag:/app/packages/graphrag-cache:/app/packages/graphrag-chunking:/app/packages/graphrag-common:/app/packages/graphrag-input:/app/packages/graphrag-llm:/app/packages/graphrag-storage:/app/packages/graphrag-vectors
+services:
+  initialize:
+    environment: *python-development
+    volumes:
+      - *python-source
+      - ../migrations:/app/migrations:ro
+      - ../packages:/app/packages:ro
+  api:
+    environment: *python-development
+    volumes:
+      - *python-source
+      - ../scripts:/app/scripts:ro
+      - ../packages:/app/packages:ro
+    command: ["python", "-m", "uvicorn", "workbench.app:app", "--host", "0.0.0.0", "--port", "8010", "--reload", "--reload-dir", "/app/workbench", "--reload-dir", "/app/packages"]
+  worker-ingestion:
+    environment: *python-development
+    volumes:
+      - *python-source
+      - ../packages:/app/packages:ro
+  worker-query:
+    environment: *python-development
+    volumes:
+      - *python-source
+      - ../packages:/app/packages:ro
+  worker-ragas:
+    environment: *python-development
+    volumes:
+      - *python-source
+      - ../packages:/app/packages:ro
+  dispatcher:
+    environment: *python-development
+    volumes:
+      - *python-source
+      - ../packages:/app/packages:ro
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web-development
+    user: "${WORKBENCH_UID:-1000}:${WORKBENCH_GID:-1000}"
+    environment:
+      HOME: /tmp
+      RAG_API_PROXY_TARGET: http://api:8010
+      WORKBENCH_VITE_HOST: 0.0.0.0
+      WORKBENCH_VITE_CACHE_DIR: /tmp/tracegraph-vite-cache
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ../web:/app/web
+      - /app/web/node_modules
+    tmpfs:
+      - /app/web/.vinext:uid=${WORKBENCH_UID:-1000},gid=${WORKBENCH_GID:-1000},mode=0755
+      - /app/web/.next:uid=${WORKBENCH_UID:-1000},gid=${WORKBENCH_GID:-1000},mode=0755
+      - /app/web/node_modules/.vite-temp:uid=${WORKBENCH_UID:-1000},gid=${WORKBENCH_GID:-1000},mode=0755
+    ports: ["127.0.0.1:${WORKBENCH_WEB_PORT:-3010}:3010"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3010/api/health/ready').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
