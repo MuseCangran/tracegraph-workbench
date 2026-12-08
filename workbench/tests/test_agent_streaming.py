@@ -1,6 +1,7 @@
 """Recorded SSE and real local SQL. No external provider/service access."""
 import json
 from dataclasses import replace
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -101,6 +102,10 @@ def test_preflight_requires_whole_finalization_budget(tool_context,verify,maximu
 
 
 def test_persisted_draft_batches_and_received_replay(tool_context,monkeypatch):
+    # Hold the batching clock fixed independently of provider and SQL latency.
+    monkeypatch.setattr(
+        'workbench.agent.streaming.time', SimpleNamespace(monotonic=lambda: 0.0)
+    )
     requests=mock_stream(monkeypatch)
     messages=[{'role':'user','content':'Describe'}]
     assert stream_draft(tool_context,provider_for(tool_context),messages)=='Blue region'
