@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "dataset_id": "agent-dev-candidates-v1",
+  "documents": [
+    {
+      "document_id": "manual",
+      "document_family": "pump-a",
+      "path": "pump-manual.md",
+      "sha256": "802c7203157b61590156d3b1ce458e61596b90d218778656dc76a0ff7bd22304",
+      "license": "CC0-1.0",
+      "synthetic": true
+    },
+    {
+      "document_id": "notes",
+      "document_family": "pump-a",
+      "path": "version-notes.md",
+      "sha256": "8e7b8747ea410fc51498bb2426e97be7ce1116d915d9f04f6f212a5897713b15",
+      "license": "CC0-1.0",
+      "synthetic": true
+    },
+    {
+      "document_id": "parameters",
+      "document_family": "pump-a",
+      "path": "parameters.csv",
+      "sha256": "738a6dd4b4cd8670fa64bbe95266b284aa5e78e0d1ba3f9702b771d099a9a30e",
+      "license": "CC0-1.0",
+      "synthetic": true
+    },
+    {
+      "document_id": "flow",
+      "document_family": "flow",
+      "path": "flow.png",
+      "sha256": "ac303e2ebe6e91386604489addd5285a82b203cb9b42e5e75898b9f042c95a78",
+      "license": "CC0-1.0",
+      "synthetic": true
+    },
+    {
+      "document_id": "latency",
+      "document_family": "latency",
+      "path": "latency.png",
+      "sha256": "19749f768543b12658b4dae5cc5c673d0aafb000dcaa8b08244d3efc9cbd4876",
+      "license": "CC0-1.0",
+      "synthetic": true
+    },
+    {
+      "document_id": "unreadable",
+      "document_family": "unreadable",
+      "path": "unreadable.png",
+      "sha256": "e59b0aee93bc7bab9bb6f98be5a6f82b1e75e2fc03eef174c5d325a05c831be9",
+      "license": "CC0-1.0",
+      "synthetic": true
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "dev-001",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "text",
+      "question": "What does E17 indicate?",
+      "reference_facts": [
+        "Temperature interlock."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "manual",
+            "locator": {
+              "line_start": 4,
+              "line_end": 4
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "dev-002",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "text",
+      "question": "What is the normal operating temperature?",
+      "reference_facts": [
+        "15–35 °C."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "manual",
+            "locator": {
+              "line_start": 5,
+              "line_end": 5
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "dev-003",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "text",
+      "question": "What must happen before clearing E17?",
+      "reference_facts": [
+        "Isolate power and inspect the coolant path."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "manual",
+            "locator": {
+              "line_start": 6,
+              "line_end": 6
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "dev-004",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "text",
+      "question": "What does the red indicator mean?",
+      "reference_facts": [
+        "The interlock is active."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "manual",
+            "locator": {
+              "line_start": 7,
+              "line_end": 7
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "dev-005",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "table",
+      "question": "How long is reset_hold?",
+      "reference_facts": [
+        "10 ms."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "parameters",
+            "locator": {
+              "line_start": 2,
+              "line_end": 2
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "dev-006",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "table",
+      "question": "What is reset_hold plus confirm_hold?",
+      "reference_facts": [
+        "30 ms."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "parameters",
+            "locator": {
+              "line_start": 2,
+              "line_end": 2
+            }
+          },
+          {
+            "document_id": "parameters",
+            "locator": {
+              "line_start": 3,
+              "line_end": 3
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "dev-007",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "version",
+      "question": "What observation period does V2.1 add?",
+      "reference_facts": [
+        "60 seconds after coolant inspection."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "notes",
+            "locator": {
+              "line_start": 5,
+              "line_end": 5
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "dev-008",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "version",
+      "question": "Did V2.1 change the normal temperature range?",
+      "reference_facts": [
+        "No; 15–35 °C is retained."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "manual",
+            "locator": {
+              "line_start": 5,
+              "line_end": 5
+            }
+          },
+          {
+            "document_id": "notes",
+            "locator": {
+              "line_start": 7,
+              "line_end": 7
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "dev-009",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "cross_document",
+      "question": "For V2.1 E17, can power be restored immediately after inspection?",
+      "reference_facts": [
+        "No; E17 is a temperature interlock.",
+        "Complete inspection and the 60-second observation period before restoring power."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "manual",
+            "locator": {
+              "line_start": 4,
+              "line_end": 4
+            }
+          },
+          {
+            "document_id": "notes",
+            "locator": {
+              "line_start": 5,
+              "line_end": 5
+            }
+          },
+          {
+            "document_id": "notes",
+            "locator": {
+              "line_start": 6,
+              "line_end": 6
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "dev-010",
+      "document_family": "pump-a",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "What pressure is the pump rated for?",
+      "reference_facts": [
+        "The supplied materials do not specify a pressure rating."
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "manual",
+            "locator": {
+              "line_start": 8,
+              "line_end": 8
+            }
+          }
+        ]
+      ],
+      "needs_vision": false,
+      "expected_status": "abstain",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "visual-flow",
+      "document_family": "flow",
+      "split": "dev",
+      "category": "visual",
+      "question": "图中 Pump 之后连接哪个部件？",
+      "reference_facts": [
+        "Pump 之后连接 Valve。"
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "flow",
+            "locator": {
+              "kind": "image",
+              "width": 720,
+              "height": 240,
+              "bbox": [
+                0,
+                0,
+                720,
+                240
+              ]
+            }
+          }
+        ]
+      ],
+      "needs_vision": true,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "visual-latency",
+      "document_family": "latency",
+      "split": "dev",
+      "category": "visual",
+      "question": "图中 B 的延迟是多少？",
+      "reference_facts": [
+        "B 延迟为 20 ms。"
+      ],
+      "evidence_groups": [
+        [
+          {
+            "document_id": "latency",
+            "locator": {
+              "kind": "image",
+              "width": 720,
+              "height": 240,
+              "bbox": [
+                0,
+                0,
+                720,
+                240
+              ]
+            }
+          }
+        ]
+      ],
+      "needs_vision": true,
+      "expected_status": "answer",
+      "review_status": "unreviewed"
+    },
+    {
+      "case_id": "visual-unreadable",
+      "document_family": "unreadable",
+      "split": "dev",
+      "category": "visual",
+      "question": "图中设备的序列号是什么？",
+      "reference_facts": [],
+      "evidence_groups": [],
+      "needs_vision": true,
+      "expected_status": "unreadable",
+      "review_status": "unreviewed"
+    }
+  ]
+}

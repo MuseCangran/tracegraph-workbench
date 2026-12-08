@@ -1,0 +1,4 @@
+parameter,value,unit
+reset_hold,10,ms
+confirm_hold,20,ms
+inspection_interval,30,day

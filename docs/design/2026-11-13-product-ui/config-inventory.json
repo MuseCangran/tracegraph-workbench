@@ -1,0 +1,1546 @@
+{
+  "version": "1.2",
+  "method": "Static inventory of public workbench Python, deploy/.env.example and explicit dynamic provider/chunk bindings. No live environment/configuration values read.",
+  "important": "Reader support does not mean every role consumes every field; UI must filter by actual provider operation. This is a design coverage inventory, not an implemented settings schema.",
+  "existing_identifiers": 162,
+  "planned_new_identifiers": [
+    "WORKBENCH_QUERY_DEFAULTS_JSON"
+  ],
+  "items": [
+    {
+      "key": "CUDA_VISIBLE_DEVICES",
+      "category": "部署与维护",
+      "ui_policy": "只读/受控维护；不任意修改宿主与启动环境",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:101"
+      ]
+    },
+    {
+      "key": "GRAPHRAG_WORKBENCH_OUTPUT",
+      "category": "部署与维护",
+      "ui_policy": "只读/受控维护；不任意修改宿主与启动环境",
+      "sensitive": false,
+      "sources": [
+        "workbench/app.py:49"
+      ]
+    },
+    {
+      "key": "GRAPHRAG_WORKBENCH_ROOT",
+      "category": "部署与维护",
+      "ui_policy": "只读/受控维护；不任意修改宿主与启动环境",
+      "sensitive": false,
+      "sources": [
+        "workbench/app.py:48"
+      ]
+    },
+    {
+      "key": "GRAPHRAG_WORKBENCH_STATIC",
+      "category": "部署与维护",
+      "ui_policy": "只读/受控维护；不任意修改宿主与启动环境",
+      "sensitive": false,
+      "sources": [
+        "workbench/app.py:190"
+      ]
+    },
+    {
+      "key": "NEO4J_PASSWORD",
+      "category": "存储与服务",
+      "ui_policy": "部署覆盖时只读；变更需维护计划",
+      "sensitive": true,
+      "sources": [
+        "deploy/.env.example:3",
+        "workbench/graph/store.py:12"
+      ]
+    },
+    {
+      "key": "OMP_NUM_THREADS",
+      "category": "部署与维护",
+      "ui_policy": "只读/受控维护；不任意修改宿主与启动环境",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:102"
+      ]
+    },
+    {
+      "key": "OPENBLAS_NUM_THREADS",
+      "category": "部署与维护",
+      "ui_policy": "只读/受控维护；不任意修改宿主与启动环境",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:103"
+      ]
+    },
+    {
+      "key": "POSTGRES_PASSWORD",
+      "category": "存储与服务",
+      "ui_policy": "部署覆盖时只读；变更需维护计划",
+      "sensitive": true,
+      "sources": [
+        "deploy/.env.example:2"
+      ]
+    },
+    {
+      "key": "RAGAS_JUDGE_API_KEY",
+      "category": "高级评测",
+      "ui_policy": "独立评测环境；不自动合并生产服务配置",
+      "sensitive": true,
+      "sources": [
+        "workbench/evaluation/ragas_runner.py:380"
+      ]
+    },
+    {
+      "key": "RAGAS_JUDGE_BASE_URL",
+      "category": "高级评测",
+      "ui_policy": "独立评测环境；不自动合并生产服务配置",
+      "sensitive": false,
+      "sources": [
+        "workbench/evaluation/ragas_runner.py:353"
+      ]
+    },
+    {
+      "key": "RAGAS_JUDGE_MODEL",
+      "category": "高级评测",
+      "ui_policy": "独立评测环境；不自动合并生产服务配置",
+      "sensitive": false,
+      "sources": [
+        "workbench/evaluation/ragas_runner.py:354"
+      ]
+    },
+    {
+      "key": "TOKENIZERS_PARALLELISM",
+      "category": "部署与维护",
+      "ui_policy": "只读/受控维护；不任意修改宿主与启动环境",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:104"
+      ]
+    },
+    {
+      "key": "WORKBENCH_ALLOWED_ORIGINS",
+      "category": "访问与安全",
+      "ui_policy": "系统管理员；按字段计划应用",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:9",
+        "workbench/settings.py:58"
+      ]
+    },
+    {
+      "key": "WORKBENCH_ASSET_ROOT",
+      "category": "存储与服务",
+      "ui_policy": "部署覆盖时只读；变更需维护计划",
+      "sensitive": false,
+      "sources": [
+        "workbench/settings.py:53"
+      ]
+    },
+    {
+      "key": "WORKBENCH_BOOTSTRAP_PASSWORD",
+      "category": "部署与维护",
+      "ui_policy": "只读/受控维护；不任意修改宿主与启动环境",
+      "sensitive": true,
+      "sources": [
+        "workbench/manage.py:100"
+      ]
+    },
+    {
+      "key": "WORKBENCH_BUILD_CACHE",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:91",
+        "workbench/ingestion/build_options.py:10"
+      ]
+    },
+    {
+      "key": "WORKBENCH_BUILD_MAX_MODEL_CALLS",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:69",
+        "workbench/agent/budget.py:40"
+      ]
+    },
+    {
+      "key": "WORKBENCH_BUILD_PROFILE",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:90",
+        "workbench/ingestion/build_options.py:6",
+        "workbench/ingestion/specialized.py:67"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_API_KEY",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": true,
+      "sources": [
+        "deploy/.env.example:19",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_BASE_URL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:17",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_BATCH_SIZE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_BATCH_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_CONNECT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:30",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_ENABLE_THINKING",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:32",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_JSON_MODE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:26",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_MAX_INPUT_BYTES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:24",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_MAX_OUTPUT_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:23",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_MODEL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:18",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_MODEL_REVISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:21",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_PRECISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_PROVIDER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:16",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_QUANTIZATION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_RATE_LIMIT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:34",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_SEND_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_TEMPERATURE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:29",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_TIMEOUT",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:22",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_TOKENIZER_PATH",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHAT_TOKEN_PARAMETER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:28",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHECKPOINT_SCHEMA",
+      "category": "存储与服务",
+      "ui_policy": "部署覆盖时只读；变更需维护计划",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:72",
+        "workbench/agent/checkpoints.py:15"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHUNK_CHILD_BYTES",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:76",
+        "workbench/ingestion/chunking.py:51 (dynamic prefix)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHUNK_CHILD_TOKENS",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:74",
+        "workbench/ingestion/chunking.py:51 (dynamic prefix)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHUNK_PARENT_BYTES",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:77",
+        "workbench/ingestion/chunking.py:51 (dynamic prefix)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHUNK_PARENT_TOKENS",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:75",
+        "workbench/ingestion/chunking.py:51 (dynamic prefix)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_CHUNK_TOKENIZER_PATH",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:80",
+        "workbench/ingestion/chunking.py:51 (dynamic prefix)",
+        "workbench/ingestion/chunking.py:60"
+      ]
+    },
+    {
+      "key": "WORKBENCH_COMMUNITY_REPORTS",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:92",
+        "workbench/ingestion/build_options.py:11"
+      ]
+    },
+    {
+      "key": "WORKBENCH_COOKIE_SECURE",
+      "category": "访问与安全",
+      "ui_policy": "系统管理员；按字段计划应用",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:8",
+        "workbench/settings.py:55"
+      ]
+    },
+    {
+      "key": "WORKBENCH_DATABASE_URL",
+      "category": "存储与服务",
+      "ui_policy": "部署覆盖时只读；变更需维护计划",
+      "sensitive": true,
+      "sources": [
+        "deploy/.env.example:4",
+        "workbench/app.py:45",
+        "workbench/settings.py:38"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_API_KEY",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": true,
+      "sources": [
+        "deploy/.env.example:45",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_BASE_URL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:43",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_BATCH_SIZE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:51",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_BATCH_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:53",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_CONNECT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:50",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_ENABLE_THINKING",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_JSON_MODE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_MAX_INPUT_BYTES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:55",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_MAX_OUTPUT_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_MODEL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:44",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_MODEL_REVISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:46",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_PRECISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:48",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_PROVIDER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:42",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_QUANTIZATION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:49",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_RATE_LIMIT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_SEND_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:57",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_TEMPERATURE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_TIMEOUT",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:58",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_TOKENIZER_PATH",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:54",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EMBEDDING_TOKEN_PARAMETER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_API_KEY",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": true,
+      "sources": [
+        "deploy/.env.example:40",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_BASE_URL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:38",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_BATCH_SIZE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_BATCH_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_CONNECT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_ENABLE_THINKING",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_JSON_MODE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_MAX_INPUT_BYTES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_MAX_OUTPUT_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_MODEL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:39",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_MODEL_REVISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:41",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_PRECISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_PROVIDER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:37",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_QUANTIZATION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_RATE_LIMIT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_SEND_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_TEMPERATURE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_TIMEOUT",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_TOKENIZER_PATH",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_EXTRACTION_TOKEN_PARAMETER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_GLOBAL_ACTIVE_SLOTS",
+      "category": "访问与安全",
+      "ui_policy": "系统管理员；按字段计划应用",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:120",
+        "workbench/settings.py:49"
+      ]
+    },
+    {
+      "key": "WORKBENCH_HEAVY_RATIO",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:87",
+        "workbench/ingestion/specialized.py:71"
+      ]
+    },
+    {
+      "key": "WORKBENCH_HEAVY_TOKEN_BUDGET",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:96",
+        "workbench/ingestion/specialized.py:74"
+      ]
+    },
+    {
+      "key": "WORKBENCH_INDEX_POLICY",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:86",
+        "workbench/ingestion/specialized.py:68"
+      ]
+    },
+    {
+      "key": "WORKBENCH_INDEX_ROOT",
+      "category": "存储与服务",
+      "ui_policy": "部署覆盖时只读；变更需维护计划",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:71",
+        "workbench/ingestion/publication.py:34"
+      ]
+    },
+    {
+      "key": "WORKBENCH_INGESTION_MAX_MODEL_CALLS",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/agent/budget.py:57"
+      ]
+    },
+    {
+      "key": "WORKBENCH_INGESTION_VISION",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/ingestion/media_parser.py:43"
+      ]
+    },
+    {
+      "key": "WORKBENCH_LOGIN_WINDOW_REQUESTS",
+      "category": "访问与安全",
+      "ui_policy": "系统管理员；按字段计划应用",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:121",
+        "workbench/settings.py:50"
+      ]
+    },
+    {
+      "key": "WORKBENCH_MAX_UPLOAD_BYTES",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:70",
+        "workbench/settings.py:45"
+      ]
+    },
+    {
+      "key": "WORKBENCH_MEDIA_MAX_PAGES",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/ingestion/media_parser.py:38"
+      ]
+    },
+    {
+      "key": "WORKBENCH_MEDIA_MAX_PIXELS",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/ingestion/media_parser.py:37"
+      ]
+    },
+    {
+      "key": "WORKBENCH_MEDIA_MAX_TABLE_CELLS",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/ingestion/media_parser.py:39"
+      ]
+    },
+    {
+      "key": "WORKBENCH_MEDIA_RENDER_SCALE",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/ingestion/media_parser.py:35"
+      ]
+    },
+    {
+      "key": "WORKBENCH_MEDIA_TIMEOUT_SECONDS",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/ingestion/media_parser.py:36"
+      ]
+    },
+    {
+      "key": "WORKBENCH_NEO4J_URI",
+      "category": "存储与服务",
+      "ui_policy": "部署覆盖时只读；变更需维护计划",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:6",
+        "workbench/graph/store.py:11"
+      ]
+    },
+    {
+      "key": "WORKBENCH_NEO4J_USER",
+      "category": "存储与服务",
+      "ui_policy": "部署覆盖时只读；变更需维护计划",
+      "sensitive": false,
+      "sources": [
+        "workbench/graph/store.py:17"
+      ]
+    },
+    {
+      "key": "WORKBENCH_OCR_COMMAND",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/ingestion/media_parser.py:41"
+      ]
+    },
+    {
+      "key": "WORKBENCH_OCR_LANGUAGE",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/ingestion/media_parser.py:42"
+      ]
+    },
+    {
+      "key": "WORKBENCH_OFFICE_COMMAND",
+      "category": "资料处理",
+      "ui_policy": "表单/高级；可执行工具路径受控",
+      "sensitive": false,
+      "sources": [
+        "workbench/ingestion/media_parser.py:40"
+      ]
+    },
+    {
+      "key": "WORKBENCH_ONTOLOGY_PATH",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:85",
+        "workbench/ingestion/specialized.py:65"
+      ]
+    },
+    {
+      "key": "WORKBENCH_QUERY_WINDOW_REQUESTS",
+      "category": "访问与安全",
+      "ui_policy": "系统管理员；按字段计划应用",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:118",
+        "workbench/settings.py:47"
+      ]
+    },
+    {
+      "key": "WORKBENCH_REDIS_URL",
+      "category": "存储与服务",
+      "ui_policy": "部署覆盖时只读；变更需维护计划",
+      "sensitive": true,
+      "sources": [
+        "deploy/.env.example:5",
+        "workbench/settings.py:51"
+      ]
+    },
+    {
+      "key": "WORKBENCH_REQUEST_WINDOW_SECONDS",
+      "category": "访问与安全",
+      "ui_policy": "系统管理员；按字段计划应用",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:117",
+        "workbench/settings.py:46"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_API_KEY",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": true,
+      "sources": [
+        "deploy/.env.example:63",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_BASE_URL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:61",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_BATCH_SIZE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_BATCH_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_CONNECT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_ENABLE_THINKING",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_JSON_MODE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_MAX_INPUT_BYTES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_MAX_OUTPUT_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_MODEL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:62",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_MODEL_REVISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_PRECISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_PROVIDER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:60",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_QUANTIZATION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_RATE_LIMIT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_SEND_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_TEMPERATURE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_TIMEOUT",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_TOKENIZER_PATH",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_RERANK_TOKEN_PARAMETER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_SELECTION_CANDIDATES",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:97",
+        "workbench/ingestion/specialized.py:75"
+      ]
+    },
+    {
+      "key": "WORKBENCH_SPECIALIZED",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:83",
+        "workbench/ingestion/build_options.py:14",
+        "workbench/ingestion/publication.py:46"
+      ]
+    },
+    {
+      "key": "WORKBENCH_SPECIALIZED_LOCAL_REPAIRS",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:110",
+        "workbench/ingestion/specialized.py:62"
+      ]
+    },
+    {
+      "key": "WORKBENCH_SPECIALIZED_PROTOCOL",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:108",
+        "workbench/ingestion/specialized.py:59"
+      ]
+    },
+    {
+      "key": "WORKBENCH_USER_ACTIVE_SLOTS",
+      "category": "访问与安全",
+      "ui_policy": "系统管理员；按字段计划应用",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:119",
+        "workbench/settings.py:48"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_API_KEY",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": true,
+      "sources": [
+        "deploy/.env.example:67",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_BASE_URL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:65",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_BATCH_SIZE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_BATCH_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_CONNECT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_ENABLE_THINKING",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_JSON_MODE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_MAX_INPUT_BYTES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_MAX_OUTPUT_TOKENS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_MODEL",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:66",
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_MODEL_REVISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_PRECISION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_PROVIDER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_QUANTIZATION",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_RATE_LIMIT_RETRIES",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_SEND_DIMENSIONS",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_TEMPERATURE",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_TIMEOUT",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_TOKENIZER_PATH",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_VISION_TOKEN_PARAMETER",
+      "category": "模型与连接",
+      "ui_policy": "表单；按角色相关性筛选",
+      "sensitive": false,
+      "sources": [
+        "workbench/models/providers.py:69 (dynamic prefix; role-specific applicability required)"
+      ]
+    },
+    {
+      "key": "WORKBENCH_WRITE_BATCH_BYTES",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:99",
+        "workbench/ingestion/batching.py:8"
+      ]
+    },
+    {
+      "key": "WORKBENCH_WRITE_BATCH_ROWS",
+      "category": "知识组织",
+      "ui_policy": "表单/高级；仅新任务生效",
+      "sensitive": false,
+      "sources": [
+        "deploy/.env.example:98",
+        "workbench/ingestion/batching.py:7"
+      ]
+    }
+  ]
+}

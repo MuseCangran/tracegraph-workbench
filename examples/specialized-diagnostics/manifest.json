@@ -1,0 +1,19 @@
+{
+  "schema": "specialized-diagnostic-v1",
+  "dev_cases": 40,
+  "synthetic_documents": 10,
+  "real_documents": 0,
+  "public_documents": 0,
+  "frozen_test_cases": 0,
+  "frozen_test_target": 240,
+  "test_family_overlap_allowed": false,
+  "human_reviewed": false,
+  "quality_results": null,
+  "dataset_fingerprint": "26bbb07c31350c01ccd1dd931618241caccfe293413d3fec77780caefe0acda8",
+  "pending": [
+    "Independent real/public test document families",
+    "Source-span labels",
+    "Human review",
+    "Explicit model/evaluation budget"
+  ]
+}

@@ -1,0 +1,17 @@
+*.txt text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.html text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.lock
+CODEOWNERS text eol=lf
+LICENSE text eol=lf
+scripts/workbench.sh text eol=lf
+web/** text eol=lf
+workbench/** text eol=lf
+
+# Bundled tokenizer is binary, despite workbench/** text rule.
+*.gz -text

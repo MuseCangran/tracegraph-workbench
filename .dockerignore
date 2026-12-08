@@ -1,0 +1,19 @@
+.git
+.venv*
+.local-tmp
+workbench-data
+web/node_modules
+web/dist
+web/.next
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.*
+model-calls
+venv
+.conda
+*.zip
+*.tar*
+
+# Protected configuration snapshots and administrator bindings
+**/.settings-state

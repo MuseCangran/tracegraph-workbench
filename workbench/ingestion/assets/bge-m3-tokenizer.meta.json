@@ -1,0 +1,9 @@
+{
+  "model": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "url": "https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json",
+  "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+  "license": "MIT",
+  "source": "https://huggingface.co/BAAI/bge-m3",
+  "note": "Tokenizer only, no model weights. Bundled for offline and reproducible chunking."
+}

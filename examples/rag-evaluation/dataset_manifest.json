@@ -1,0 +1,77 @@
+{
+  "version": "synthetic-acme-v1",
+  "license": "CC0-1.0",
+  "status": "functional_fixtures_not_quality_benchmark",
+  "documents": [
+    {
+      "file": "01-product.md",
+      "sha256": "6d59ac9989de72b913e677b8fc3b5ebc5deb043b5b72fa2f1b6459c59a9710dc",
+      "lines": 7,
+      "synthetic": true
+    },
+    {
+      "file": "02-dependencies.md",
+      "sha256": "c16489d2375ba0c0ffaf42de69fb5132feab716ed45911793a66f0eae4e5a3c1",
+      "lines": 7,
+      "synthetic": true
+    },
+    {
+      "file": "03-e100.md",
+      "sha256": "fda64d170730deff2a7d2ae745553e0a2edd7a4b5581fe7a0061b6d7da621b39",
+      "lines": 7,
+      "synthetic": true
+    },
+    {
+      "file": "04-service-b.md",
+      "sha256": "732f9e46c3d124fdbfe93422f54065ad43e0e72bcb2811aaefa9c258826dcc07",
+      "lines": 7,
+      "synthetic": true
+    },
+    {
+      "file": "05-ownership.md",
+      "sha256": "cada479c68e685ec3005db15d8097562eed6b67e580f928ac93c8bc8c1c94bc1",
+      "lines": 7,
+      "synthetic": true
+    },
+    {
+      "file": "06-versions.md",
+      "sha256": "55a3411e5adc92a45d723098f073a81c3d61bb821e729d0b4fb82cc84f2248d1",
+      "lines": 7,
+      "synthetic": true
+    },
+    {
+      "file": "07-parameters.md",
+      "sha256": "5c9a7bb919411137e822de291375bd6a96b34b3f05681055cb0c029698fecd11",
+      "lines": 9,
+      "synthetic": true
+    },
+    {
+      "file": "08-deploy.md",
+      "sha256": "0d9cf143b58fff2fdb988c652df128068d3151a4bcb90c3675f2046313019c77",
+      "lines": 6,
+      "synthetic": true
+    },
+    {
+      "file": "09-code.md",
+      "sha256": "a949dd369a279f9161225d3408b6db4c5e7926ce4b95e786cb46b7c36081f593",
+      "lines": 9,
+      "synthetic": true
+    },
+    {
+      "file": "10-e200.md",
+      "sha256": "ffd581b780a8815965ccd4236cc433fe351a0dbff5aed6fcca1dc82e76848917",
+      "lines": 6,
+      "synthetic": true
+    },
+    {
+      "file": "11-parameters.csv",
+      "sha256": "5906f2fb1c9b8e83050812a41db17e13d92e3d35eb7dbaef23231d0d21027875",
+      "synthetic": true
+    },
+    {
+      "file": "12-native.pdf",
+      "sha256": "3e6c508ce97a3320fcbd7d4b3bc208e6f2c4690c5d71fc7ee0c1d4441866a1a7",
+      "synthetic": true
+    }
+  ]
+}

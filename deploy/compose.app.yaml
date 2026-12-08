@@ -1,0 +1,56 @@
+# Overlay on compose.yaml; use --profile graph. Keeps this project's existing data.
+x-application: &application
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  image: graphrag-specialized:local
+  env_file: ${WORKBENCH_ENV_FILE:-.env}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  user: "${WORKBENCH_UID:-1000}:${WORKBENCH_GID:-1000}"
+  environment: &app-environment
+    WORKBENCH_DATABASE_URL: postgresql+psycopg://graphrag:${POSTGRES_PASSWORD}@postgres:5432/graphrag
+    WORKBENCH_REDIS_URL: redis://redis:6379/0
+    WORKBENCH_NEO4J_URI: bolt://neo4j:7687
+    WORKBENCH_ASSET_ROOT: /app/workbench-data/enterprise/assets
+    WORKBENCH_INDEX_ROOT: /app/workbench-data/enterprise/indexes
+    WORKBENCH_CONFIG_LOCKED_KEYS: WORKBENCH_DATABASE_URL,WORKBENCH_REDIS_URL,WORKBENCH_NEO4J_URI,WORKBENCH_ASSET_ROOT,WORKBENCH_INDEX_ROOT,CUDA_VISIBLE_DEVICES,OMP_NUM_THREADS,OPENBLAS_NUM_THREADS,TOKENIZERS_PARALLELISM
+    CUDA_VISIBLE_DEVICES: ""
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    TOKENIZERS_PARALLELISM: "false"
+  volumes:
+    - ${WORKBENCH_DATA_ROOT:-../workbench-data}:/app/workbench-data
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+services:
+  api:
+    <<: *application
+    # Directory mount is required for atomic rename; only this project config is writable.
+    volumes:
+      - ${WORKBENCH_DATA_ROOT:-../workbench-data}:/app/workbench-data
+      - ${WORKBENCH_CONFIG_DIR:-.}:/app/deploy
+    ports: ["127.0.0.1:8020:8010"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/api/health/ready',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  worker-ingestion: &worker
+    <<: *application
+    # Recheck administrator revocation while executing server-side evaluations.
+    volumes:
+      - ${WORKBENCH_DATA_ROOT:-../workbench-data}:/app/workbench-data
+      - ${WORKBENCH_CONFIG_DIR:-.}:/app/deploy:ro
+    command: ["python", "-m", "workbench.workers.launch", "ingestion"]
+  worker-query:
+    <<: *worker
+    command: ["python", "-m", "workbench.workers.launch", "query"]
+  worker-ragas:
+    <<: *worker
+    command: ["python", "-m", "workbench.workers.launch", "ragas"]
+  dispatcher:
+    <<: *application
+    command: ["python", "-m", "workbench.workers.dispatch"]

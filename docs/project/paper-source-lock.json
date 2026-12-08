@@ -1,0 +1,318 @@
+{
+  "date": "2026-11-11",
+  "code_reused": false,
+  "authors_code_executed": false,
+  "papers": [
+    {
+      "name": "OG-RAG",
+      "url": "https://aclanthology.org/2025.emnlp-main.1674.pdf",
+      "sha256": "ab954064c2e88e6edcfcc789a730ea2104ffa5a7e93aa40d068f22526465f43a",
+      "author_links": [
+        "https://github.com/microsoft/ograg2."
+      ],
+      "status": "downloaded"
+    },
+    {
+      "name": "PropRAG",
+      "url": "https://aclanthology.org/2025.emnlp-main.317.pdf",
+      "sha256": "7e8fd300bd3fbaed6d26ef8865e69c422b968ddd2fee7e7d907d16b997ef0cbd",
+      "author_links": [],
+      "status": "downloaded"
+    },
+    {
+      "name": "KG2RAG",
+      "url": "https://aclanthology.org/2025.naacl-long.449.pdf",
+      "sha256": "b0456bdb5080d60db357a5f5aedbd7fe2518dd9ae861fce31babe089c0d9ddc2",
+      "author_links": [],
+      "status": "downloaded"
+    },
+    {
+      "name": "PathRAG",
+      "url": "https://arxiv.org/pdf/2502.14902",
+      "sha256": "b685ea522427cf4692320be264595de20397d3f72e90ece3852acd23e1c8c5f9",
+      "author_links": [
+        "https://github.com/BUPT-GAMMA/PathRAG"
+      ],
+      "status": "downloaded"
+    },
+    {
+      "name": "LogicRAG",
+      "url": "https://arxiv.org/pdf/2508.06105",
+      "sha256": "3532533c11579cb5ee22e9ae994478fcb915bcd2674453f8db3bef096b3c1a67",
+      "author_links": [
+        "https://github.com/chensyCN/LogicRAG"
+      ],
+      "status": "downloaded"
+    },
+    {
+      "name": "ToG-2",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/830b1abc6d2da85f23d41169fa44d185-Paper-Conference.pdf",
+      "status": "URLError",
+      "method_read": "official PDF read via web tool; local download failed"
+    },
+    {
+      "name": "HydraRAG",
+      "url": "https://aclanthology.org/2025.emnlp-main.730.pdf",
+      "sha256": "de49f636d832e980ae17e1cca79248b921a8dced63ec2420bfbc4569380ffcc7",
+      "author_links": [],
+      "status": "downloaded"
+    },
+    {
+      "name": "FaithfulRAG",
+      "url": "https://aclanthology.org/2025.acl-long.1062.pdf",
+      "sha256": "e1de660dd8d212c03c84cd3c5269de866393131b46c93e6be198ee816dac56c2",
+      "author_links": [
+        "https://github.com/DeepLearnXMU/"
+      ],
+      "status": "downloaded"
+    },
+    {
+      "name": "KET-RAG",
+      "url": "https://arxiv.org/pdf/2502.09304",
+      "sha256": "e53985b5ef2be377815f0b206f61ee158fc737500a1dfc50d05d9319453afd99",
+      "author_links": [
+        "https://github.com/neo4j/NaLLM.",
+        "https://github.com/waetr/KET-RAG."
+      ],
+      "status": "downloaded"
+    }
+  ],
+  "repositories": [
+    {
+      "repo": "ReLink-Inc/PropRAG",
+      "commit": "3ec103488abd5589e569ee0fdd6e0c7067e5b783",
+      "license": null,
+      "license_url": null,
+      "status": "selected_method_sections_read_not_full_repository_audit",
+      "reference_files": [
+        {
+          "path": "src/proprag/evaluation/retrieval_eval.py",
+          "sha256": "53c72bfb3a4125bdb20280f1aacb5382f7b0b67003717cf7019c65622e665d59"
+        },
+        {
+          "path": "src/proprag/prompts/templates/ner_query.py",
+          "sha256": "534e91a817448723c6f29fae56f410ef05af724d71032368a87d6d700c637c70"
+        },
+        {
+          "path": "src/proprag/graph_beam_search.py",
+          "sha256": "7ce7849f6b02d802da74a5edfa0972afd9fb74516a3bc4b01ee46e2f4ef6c9f3"
+        },
+        {
+          "path": "src/proprag/PropRAG.py",
+          "sha256": "ede8f9d675805cfdf43878efe628209adbd4b8b0c61442f517202bb665556e9c"
+        }
+      ],
+      "method_files_read": [
+        "src/proprag/PropRAG.py",
+        "src/proprag/graph_beam_search.py"
+      ]
+    },
+    {
+      "repo": "nju-websoft/KG2RAG",
+      "commit": "7d626c77b7af30b55aa3f960cde755b9549a0616",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/nju-websoft/KG2RAG/blob/main/LICENSE",
+      "status": "selected_method_sections_read_not_full_repository_audit",
+      "reference_files": [
+        {
+          "path": "code/kg_rag_full.py",
+          "sha256": "b6908df53598077cc2b7aa20e19026916940b7b5705a568bcb7a4f1ab0003d4e"
+        },
+        {
+          "path": "code/kg_rag_distractor.py",
+          "sha256": "d5ec81942afdf741f36a98435756ff3cfc76815a518d57fc4bb79165bd9da197"
+        },
+        {
+          "path": "code/util/prompt_helper.py",
+          "sha256": "be877999de0f4a45a548a5199d7747d10ed2697e4a2efd55aaf40102a5c42853"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "code/util/kg_post_processor.py",
+          "sha256": "dd61721a49770ba8dbe3334e478cb2036b0440c5e8256906cc0f41fcbac1e8f2"
+        }
+      ],
+      "method_files_read": [
+        "code/util/kg_post_processor.py"
+      ]
+    },
+    {
+      "repo": "chensyCN/LogicRAG",
+      "commit": "72a298c95ffd75890c7f9c28fd1c094201f669a7",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/chensyCN/LogicRAG/blob/main/LICENSE",
+      "status": "selected_method_sections_read_not_full_repository_audit",
+      "reference_files": [
+        {
+          "path": "src/models/logic_rag.py",
+          "sha256": "ea3adadca3d19e27f3db18297e35d0e7bc877133aeb80f7b895ebd3a617efdc3"
+        },
+        {
+          "path": "src/main.py",
+          "sha256": "e9c943af73e542737337fa61cd40d09fe59029374110c530b3183cc3430b5b13"
+        },
+        {
+          "path": "run.py",
+          "sha256": "ed70641a55824968030c7549c42ff75fcb58e9dee5114477641ea72349aece09"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "method_files_read": [
+        "src/models/logic_rag.py"
+      ]
+    },
+    {
+      "repo": "IDEA-FinAI/ToG-2",
+      "commit": "1906be62b8f234612b8f1d18d652b9280a056353",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/DataArcTech/ToG-2/blob/main/LICENSE",
+      "status": "selected_method_sections_read_not_full_repository_audit",
+      "reference_files": [
+        {
+          "path": "ToG-2/main_tog2.py",
+          "sha256": "472cb960473311d78134a111e0a5667bf4e7f3e847d4c981657bf9263ed1195f"
+        },
+        {
+          "path": "ToG-2/ner.py",
+          "sha256": "fa264edfe23b51471742812c010eb4d6e001ee50ec3f9705591205a78c7e0510"
+        },
+        {
+          "path": "eval/eval.py",
+          "sha256": "3e20c21ba7521a02dd7746b903f22af5e6950b641827f2fa4450833c1e8ccfee"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "method_files_read": [
+        "ToG-2/main_tog2.py"
+      ]
+    },
+    {
+      "repo": "stevetantan/HydraRAG",
+      "commit": "6192671fe21e46a50cd6ec79ec1bc598930b9f9a",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/SteveTANTAN/HydraRAG/blob/main/LICENSE",
+      "status": "selected_method_sections_read_not_full_repository_audit",
+      "reference_files": [
+        {
+          "path": "Hydra_run/subgraph_helper.py",
+          "sha256": "bc17abe9d1b651d55871fce4ac9b92534c46147ce81d18919de8ce4126d0316a"
+        },
+        {
+          "path": "Hydra_run/subgraph_utilts.py",
+          "sha256": "ed2a8a14330b1eb345d45a03823a31fa11a5327a9f583d3e39e77dd1c954f8d3"
+        },
+        {
+          "path": "Hydra_run/hydra_main.py",
+          "sha256": "c3e2ba6513bb687dba8e7ea5c08472aefd545d89267562920e2d181ad5e7cb78"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "method_files_read": [
+        "Hydra_run/hydra_main.py"
+      ]
+    },
+    {
+      "repo": "DeepLearnXMU/Faithful-RAG",
+      "commit": "9181b1132f2f6548775e4f992a9a44fccdd018e9",
+      "license": null,
+      "license_url": null,
+      "status": "selected_method_sections_read_not_full_repository_audit",
+      "reference_files": [
+        {
+          "path": "faithfulrag/modules.py",
+          "sha256": "af8a4eade81abd8cedda82e19c3ec8c492e3bdd5f66539e3a19f0ad8bb31d07f"
+        },
+        {
+          "path": "faithfulrag/prompts.py",
+          "sha256": "450a1ef29c8972942893a897e4f1a9696305a287afada04239eeaf76f42526b6"
+        },
+        {
+          "path": "faithfulrag/__init__.py",
+          "sha256": "fdb04157d86569c321efda4a70ac943f66a7b4c4f95037b002abb477215140ba"
+        }
+      ],
+      "method_files_read": [
+        "faithfulrag/modules.py"
+      ]
+    },
+    {
+      "repo": "waetr/KET-RAG",
+      "commit": "c632ff4550446b05a608c56542c8cdb47679e12c",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/waetr/KET-RAG/blob/main/LICENSE",
+      "status": "selected_method_sections_read_not_full_repository_audit",
+      "reference_files": [
+        {
+          "path": "graphrag/query/input/retrieval/__init__.py",
+          "sha256": "8bf652aea763a4f2f063a3b0c9ad732c7f8500486e6412a6fb2b72e5518b4ff7"
+        },
+        {
+          "path": "graphrag/query/input/retrieval/entities.py",
+          "sha256": "5919ad44b747f2f106ca0097f0aa42ed1bb075b54fd7bb02259bf183240bfdbc"
+        },
+        {
+          "path": "graphrag/query/input/retrieval/covariates.py",
+          "sha256": "12482328d926835ea06d7600b8ab906c088d2d3c6c4bbf6f3782d45d730371ef"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "1c21fff3d49512abcca9c4487f8f3a336d02e2da80068fce72df722b01aac02e"
+        },
+        {
+          "path": "indexing_sket/filter_chunks.py",
+          "sha256": "f0c36dd581f08823416e075500cd99f25a8e6f0842dc6d1f947c22a489e00a60"
+        },
+        {
+          "path": "indexing_sket/util_v1.py",
+          "sha256": "cfaefd13bba763d6df2ecdee39a48e2379493ac12b0b02ddda9b6799a983b401"
+        }
+      ],
+      "method_files_read": [
+        "indexing_sket/filter_chunks.py"
+      ]
+    },
+    {
+      "repo": "microsoft/ograg2",
+      "commit": "768048b92bd74049d2c64627fab7327f6d5ff2bd",
+      "license": "MIT",
+      "status": "selected_method_sections_read_not_full_repository_audit",
+      "method_files_read": [
+        "query_engine/ontograph_query_engine.py"
+      ],
+      "reference_files": [
+        {
+          "path": "query_engine/ontograph_query_engine.py",
+          "sha256": "2864d7c2ead26756bfbde372dbe8b8be5f91780a746cb0914d42c1c41cf1f47e"
+        }
+      ]
+    },
+    {
+      "repo": "BUPT-GAMMA/PathRAG",
+      "commit": "32567bfc93605b8393996d5fa9ccdc0edbb865b2",
+      "license": null,
+      "status": "selected_method_sections_read_not_full_repository_audit",
+      "method_files_read": [
+        "PathRAG/operate.py"
+      ],
+      "reference_files": [
+        {
+          "path": "PathRAG/operate.py",
+          "sha256": "180af2a2e99306ee3f3371b7a348d7d381b7b1a0fe4667c3e463e3d72df5bc1e"
+        }
+      ]
+    }
+  ],
+  "license_note": "null means no root license confirmed; do not infer permission. Retain upstream Microsoft project license."
+}

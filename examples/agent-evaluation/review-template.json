@@ -1,0 +1,106 @@
+{
+  "dev-001": {
+    "gold": {
+      "case_hash": "6b139a3886d5d85134f843da739dcbd3bc780389c15519a2487438d21d1fad28",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "dev-002": {
+    "gold": {
+      "case_hash": "e70b9ef5eb1948121ca42cc18335da5a0292e52b5966d26113f169e456e804fa",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "dev-003": {
+    "gold": {
+      "case_hash": "4a7793a000c303848747143405ca6d92a229c0c12f4a3869ef79cef4b2ebd212",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "dev-004": {
+    "gold": {
+      "case_hash": "b81662b4daf7a5bbceaf407e5eacb8d8893a971f4295d74e618568df2bdba5c4",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "dev-005": {
+    "gold": {
+      "case_hash": "efc152bca98e3f4e91a62b6a37d048d2631eb98a0f891c79ee5468f6858be88b",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "dev-006": {
+    "gold": {
+      "case_hash": "5031c6cab06ca62713334d3106f361e25b69384f79ac0d6c99596ca0893bd86e",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "dev-007": {
+    "gold": {
+      "case_hash": "fb54d1fe73d4feb57a850a0cf0cc2beee78b141e0c552bd7e8eb9f67060d6d21",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "dev-008": {
+    "gold": {
+      "case_hash": "624c050924562974abd23bca275865b4aa4d625e1aa351d7b356dad64bfab36c",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "dev-009": {
+    "gold": {
+      "case_hash": "15d51db85e9a129935f04a7fe115762e75f67d4820dec318dae57f79863818f1",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "dev-010": {
+    "gold": {
+      "case_hash": "ff1710a62c50d666692d4c7273bfdcb1b53fec1bb7339f4847860aeee365b318",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "visual-flow": {
+    "gold": {
+      "case_hash": "cbbd153a7a205664b15908f62c9cc786bcd0eeb4972b4857af5f72b30083c9eb",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "visual-latency": {
+    "gold": {
+      "case_hash": "c44fd7a6cc42ef133c9c9c99c4eab1ca7cfa2b4ffa400535f8bb23d8c12ed58c",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  },
+  "visual-unreadable": {
+    "gold": {
+      "case_hash": "536fa4ce45761a28dc63e641e0a97084684ad2c702658f977a2ec51d5804ee2c",
+      "reviewer_id": null,
+      "approved": false
+    },
+    "run": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": "engineering-v1",
+  "entity_types": [
+    "product",
+    "component",
+    "error",
+    "procedure",
+    "parameter",
+    "other"
+  ],
+  "predicates": [
+    "setting",
+    "limit",
+    "requires",
+    "exception",
+    "cause",
+    "procedure",
+    "definition",
+    "compatibility"
+  ],
+  "identity_bindings": {},
+  "identity_reviews": {},
+  "source_families": {},
+  "source_kinds": {}
+}

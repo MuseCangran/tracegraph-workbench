@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked_date": "2026-11-09",
+  "datasets": {
+    "multihop": {
+      "revision": "71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82",
+      "description": "Full article corpus plus questions; 609 articles, 2556 questions.",
+      "reuse_directory": ".local-tmp/rag-benchmark-20261109/raw",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 1312,
+          "url": "https://huggingface.co/datasets/yixuantt/MultiHopRAG/resolve/71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82/README.md",
+          "sha256": "f671db44cf1802f359451e466d82c68c5059d58451b8976ce8329b74d8b89001"
+        },
+        {
+          "name": "corpus.json",
+          "bytes": 6785567,
+          "url": "https://huggingface.co/datasets/yixuantt/MultiHopRAG/resolve/71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82/corpus.json",
+          "sha256": "20b61b5ab84de84a927420c5d265b7ec8d859ae49980699958a787ade9e4d28f"
+        },
+        {
+          "name": "MultiHopRAG.json",
+          "bytes": 5171312,
+          "url": "https://huggingface.co/datasets/yixuantt/MultiHopRAG/resolve/71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82/MultiHopRAG.json",
+          "sha256": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff"
+        }
+      ]
+    },
+    "techqa": {
+      "revision": "0b5bbc84b7f07d6d09d063130e90b716d8d4a32a",
+      "description": "Questions/contexts plus full corpus.zip; archive is downloaded, NOT extracted or imported.",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2113,
+          "git_blob_sha1": "56906a785f46255d0d3afd02c2d0b59c6573fe3d",
+          "url": "https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval/resolve/0b5bbc84b7f07d6d09d063130e90b716d8d4a32a/README.md"
+        },
+        {
+          "name": "train.json",
+          "bytes": 4019332,
+          "git_blob_sha1": "cb60dbfb37a3810dab50493035ffecd0cd862c25",
+          "url": "https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval/resolve/0b5bbc84b7f07d6d09d063130e90b716d8d4a32a/train.json"
+        },
+        {
+          "name": "corpus.zip",
+          "bytes": 45814227,
+          "sha256": "c06aa287dcc1abf8db6b49b8495df095db73342d729f6451ac330785245d10be",
+          "url": "https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval/resolve/0b5bbc84b7f07d6d09d063130e90b716d8d4a32a/corpus.zip"
+        }
+      ]
+    },
+    "telequad": {
+      "revision": "efb7f586b81f5b1d16805b7df4771c6e02d0c7dc",
+      "description": "4485 questions and provided contexts, NOT complete original standards. No independent upstream checksum available: pinned commit, response ETag/size and local SHA256.",
+      "files": [
+        {
+          "name": "TeleQuAD-v4-full.json",
+          "bytes": 4176236,
+          "etag": "\"1ff90a62fb927d448eb711b28efab1fd19a4ebf941888e20ea7dfe751475dd0b\"",
+          "url": "https://raw.githubusercontent.com/EricssonResearch/TeleQuAD/efb7f586b81f5b1d16805b7df4771c6e02d0c7dc/extractive/v4/TeleQuAD-v4-full.json"
+        },
+        {
+          "name": "README-v4.md",
+          "bytes": 2286,
+          "etag": "\"7007345d1ff792f69f8554d79870026871ebd6f800abbc09e61003116e94ce61\"",
+          "url": "https://raw.githubusercontent.com/EricssonResearch/TeleQuAD/efb7f586b81f5b1d16805b7df4771c6e02d0c7dc/extractive/v4/README.md"
+        },
+        {
+          "name": "README.md",
+          "bytes": 4445,
+          "etag": "\"be170acf5af00614d32e7bc018c84e7838deb92db76976c563039c009d335568\"",
+          "url": "https://raw.githubusercontent.com/EricssonResearch/TeleQuAD/efb7f586b81f5b1d16805b7df4771c6e02d0c7dc/README.md"
+        }
+      ]
+    }
+  }
+}

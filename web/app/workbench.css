@@ -1,0 +1,169 @@
+/* New shell around the original graph presentation; graph styles stay in globals.css. */
+.workbench { min-height: 100dvh; background: #f3f6f6; color: #213b46; }
+.workbench-brand > svg { width: 32px; height: 32px; color: #8edbd6; }
+.workbench-brand p { font-weight: 650; }
+.wb-status-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; min-height: 44px; padding: 10px 26px; background: #fff; border-bottom: 1px solid #dce5e9; font-size: 12px; color: #667c85; }
+.wb-status-strip strong { color: #294b59; }
+.wb-status-strip code { margin-left: auto; }
+.wb-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #ba8c41; margin-right: -12px; }
+.wb-status-dot.is-ready { background: #258b79; box-shadow: 0 0 0 4px #258b7914; }
+.wb-fixture-label { color: #906625 !important; }
+.wb-main { max-width: 1920px; margin: auto; padding: 0 20px 18px; }
+.wb-surface-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: 24px 6px 18px; }
+.wb-surface-heading h1 { font-size: 23px; font-weight: 650; letter-spacing: -.5px; }
+.wb-surface-heading p { margin-top: 6px; color: #71858e; font-size: 13px; }
+.wb-surface-heading label { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.wb-surface-heading select { border: 1px solid #cbd8df; border-radius: 6px; background: white; padding: 8px; max-width: 270px; }
+.wb-main > .kg-explorer { height: calc(100dvh - 275px); min-height: 560px; border: 1px solid #d8e2e8; border-radius: 10px; overflow: hidden; }
+.wb-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: calc(100dvh - 180px); padding: 50px 20px; text-align: center; }
+.wb-empty > svg { width: 66px; height: 66px; stroke-width: 1; color: #4a8b8e; }
+.wb-empty h1 { font-size: 27px; font-weight: 650; }
+.wb-empty > p { max-width: 680px; color: #71858e; line-height: 1.8; }
+.wb-start-steps { background: white; text-align: left; padding: 24px 30px; border: 1px solid #dce5e9; border-radius: 10px; line-height: 2; font-size: 13px; max-width: 100%; }
+.wb-start-steps code { display: block; margin-top: 12px; background: #f1f6f5; padding: 6px 14px; border-radius: 4px; overflow-wrap: anywhere; }
+.wb-footer { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px; font-size: 11px; color: #84949b; }
+.wb-footer svg { width: 12px; height: 12px; }
+.wb-query-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; padding-top: 24px; min-height: calc(100dvh - 180px); }
+.wb-chat, .wb-context { border: 1px solid #dce5e9; background: white; border-radius: 10px; min-width: 0; }
+.wb-chat { display: flex; flex-direction: column; }
+.wb-section-heading { display: flex; gap: 14px; align-items: center; padding: 22px 28px; border-bottom: 1px solid #e6edef; }
+.wb-section-heading > svg { color: #39898b; width: 25px; height: 25px; }
+.wb-section-heading h2, .wb-context h2 { font-size: 17px; font-weight: 650; }
+.wb-section-heading p { margin-top: 5px; font-size: 12px; color: #7a8c94; }
+.wb-messages { flex: 1; padding: 24px 28px; min-height: 260px; max-height: 58dvh; overflow-y: auto; }
+.wb-welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 260px; text-align: center; color: #7a8c94; font-size: 13px; }
+.wb-welcome svg { width: 48px; height: 48px; stroke-width: 1; color: #5b999b; }
+.wb-welcome h3 { color: #294b59; font-size: 21px; font-weight: 600; }
+.wb-message { padding-bottom: 22px; margin-bottom: 20px; border-bottom: 1px solid #edf1f3; }
+.wb-question { padding: 12px 16px; border-radius: 8px; background: #eef6f5; font-size: 14px; margin-bottom: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wb-answer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.9; }
+.wb-message-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; font-size: 11px; color: #7a8c94; }
+.wb-error { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.8; color: #9b5146; }
+.wb-error svg { flex: 0 0 18px; margin-top: 3px; }
+.wb-pending { display: flex; gap: 10px; align-items: center; color: #71858e; font-size: 13px; }
+.wb-composer { display: grid; gap: 10px; padding: 20px 28px; border-top: 1px solid #e6edef; }
+.wb-composer > label { font-size: 12px; font-weight: 600; }
+.wb-composer > p { font-size: 12px; color: #7a8c94; }
+.wb-composer textarea { min-height: 96px; resize: vertical; }
+.wb-composer-actions { display: flex; align-items: center; justify-content: space-between; }
+.wb-composer-actions small { color: #8c9ca3; font-size: 11px; }
+.wb-context { padding: 24px; align-self: start; max-height: calc(100dvh - 190px); overflow-y: auto; }
+.wb-context > p { font-size: 12px; color: #7a8c94; line-height: 1.8; margin-top: 12px; }
+.wb-context details { margin-top: 20px; font-size: 12px; }
+.wb-context pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; padding: 14px; background: #f3f6f6; margin-top: 10px; }
+.wb-source { padding: 18px 0; border-bottom: 1px solid #e6edef; font-size: 12px; }
+.wb-source blockquote { margin: 12px 0; padding-left: 12px; border-left: 2px solid #90beba; line-height: 1.8; white-space: pre-wrap; }
+.wb-source a { color: #277c80; text-decoration: underline; }
+.wb-actions { display: flex; gap: 10px; }
+.wb-data-surface .collection-browser { border-radius: 10px; border: 1px solid #dce5e9; background: white; }
+[hidden] { display: none !important; }
+@media (max-width: 1100px) { .wb-query-layout { grid-template-columns: minmax(0, 1fr); } .wb-context { max-height: none; } .wb-main > .kg-explorer { height: auto; } }
+@media (max-width: 760px) { .workbench-header-inner { flex-wrap: wrap; } .wb-main { padding-inline: 10px; } .wb-status-strip { gap: 12px; padding: 10px 16px; } .wb-status-strip code { margin-left: 0; } .wb-surface-heading h1 { font-size: 20px; } .wb-main > .kg-explorer { min-height: 500px; } .wb-section-heading, .wb-messages, .wb-composer { padding: 18px; } .wb-context { padding: 18px; } .wb-empty h1 { font-size: 23px; } }
+
+/* Conversation workbench */
+.wb-query-layout { grid-template-columns: 245px minmax(0, 1fr) 340px; gap: 12px; padding-top: 14px; height: calc(100dvh - 156px); min-height: 620px; }
+.wb-history, .wb-chat, .wb-context { min-height: 0; border: 1px solid #dce5e9; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px #17384a08; }
+.wb-history { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.wb-history-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 18px 14px; font-size: 15px; color: #274754; }
+.wb-new-chat { margin: 0 14px 16px; justify-content: flex-start; }
+.wb-history-search { display: flex; align-items: center; gap: 8px; margin: 0 14px 12px; padding: 8px 10px; border: 1px solid #dce5e9; border-radius: 8px; background: #f8faf9; }
+.wb-history-search svg { width: 15px; height: 15px; color: #7a8c94; flex: none; }
+.wb-history-search input { width: 100%; border: 0; outline: 0; background: transparent; font-size: 12px; }
+.wb-session-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px; }
+.wb-session { display: flex; align-items: flex-start; gap: 9px; width: 100%; padding: 11px 10px; border-radius: 8px; text-align: left; color: #3c5864; }
+.wb-session:hover, .wb-session.is-active { background: #eaf3f1; }
+.wb-session > svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: #3a8b89; }
+.wb-session span { min-width: 0; display: grid; gap: 4px; }
+.wb-session strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; }
+.wb-session small { color: #8799a0; font-size: 10px; }
+.wb-session-empty, .wb-history-foot { padding: 12px 16px; color: #8b9ba1; font-size: 11px; }
+.wb-history-foot { border-top: 1px solid #edf1f3; }
+.wb-chat { display: flex; flex-direction: column; overflow: hidden; }
+.wb-chat-head { display: flex; align-items: center; gap: 8px; min-height: 70px; padding: 12px 20px; border-bottom: 1px solid #e6edef; }
+.wb-chat-title { flex: 1; min-width: 0; }
+.wb-chat-title h2 { font-size: 16px; font-weight: 650; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.wb-chat-title p { margin-top: 4px; color: #81929a; font-size: 11px; }
+.wb-chat-tools { display: flex; align-items: center; }
+.wb-chat-tools button { color: #68818a; }
+.wb-chat-tools svg, .wb-question-actions svg { width: 15px; height: 15px; }
+.wb-title-edit { display: flex; gap: 6px; }
+.wb-title-edit input { width: 100%; border: 1px solid #cbd8df; border-radius: 6px; padding: 6px; font-size: 13px; }
+.wb-chat-banner { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: #fff7e5; color: #875e1b; font-size: 12px; }
+.wb-chat-banner svg { width: 16px; height: 16px; }
+.wb-branch-strip { display: flex; align-items: center; gap: 8px; padding: 9px 20px; border-bottom: 1px solid #edf1f3; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 11px; color: #71858e; }
+.wb-branch-strip::-webkit-scrollbar { display: none; }
+.wb-branch-strip svg { width: 14px; height: 14px; flex: none; }
+.wb-branch-strip button { padding: 4px 8px; border-radius: 5px; background: #f0f5f4; color: #3a6971; }
+.wb-branch-strip button.is-active { background: #dcecea; font-weight: 600; }
+.wb-messages { flex: 1; max-height: none; min-height: 0; overflow-y: auto; padding: 24px max(20px, calc((100% - 780px) / 2)); }
+.wb-welcome { min-height: 100%; }
+.wb-message { padding-bottom: 24px; margin-bottom: 26px; }
+.wb-question-row { display: flex; align-items: flex-start; gap: 6px; justify-content: flex-end; }
+.wb-question { max-width: 80%; margin: 0 0 20px; background: #e9f3f1; border-radius: 12px 12px 3px 12px; }
+.wb-question-actions { display: flex; flex: none; opacity: .55; }
+.wb-question-row:hover .wb-question-actions, .wb-question-actions:focus-within { opacity: 1; }
+.wb-inline-edit { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 16px; }
+.wb-inline-edit textarea { flex-basis: 100%; min-height: 82px; }
+.wb-answer { white-space: normal; line-height: 1.8; }
+.wb-answer p { margin: 0 0 12px; }
+.wb-answer h1, .wb-answer h2, .wb-answer h3 { font-weight: 650; margin: 18px 0 8px; line-height: 1.4; }
+.wb-answer h1 { font-size: 20px; } .wb-answer h2 { font-size: 17px; } .wb-answer h3 { font-size: 15px; }
+.wb-answer ul, .wb-answer ol { padding-left: 24px; margin: 10px 0; }
+.wb-answer li { margin: 4px 0; }
+.wb-answer a { color: #247b83; text-decoration: underline; }
+.wb-answer code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; background: #eef3f2; padding: 2px 4px; border-radius: 4px; }
+.wb-answer pre { overflow-x: auto; padding: 13px; border-radius: 7px; background: #eef3f2; line-height: 1.5; }
+.wb-answer pre code { background: none; padding: 0; }
+.wb-answer blockquote { padding-left: 14px; margin: 12px 0; border-left: 3px solid #9fc7c2; color: #5f7580; }
+.wb-answer table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.wb-answer th, .wb-answer td { border: 1px solid #dce5e9; padding: 6px 9px; }
+.wb-message-footer { margin-top: 9px; }
+.wb-message-footer > div { display: flex; gap: 2px; }
+.wb-message-footer button { font-size: 11px; }
+.wb-message-footer svg { width: 13px; height: 13px; }
+.wb-chat-error { padding: 8px 20px; margin: 0; background: #fff6f2; }
+.wb-summary { padding: 8px 20px; border-top: 1px solid #edf1f3; font-size: 11px; color: #657d85; }
+.wb-summary p { margin-top: 8px; white-space: pre-wrap; max-height: 120px; overflow-y: auto; }
+.wb-context-status { padding: 6px 20px; border-top: 1px solid #edf1f3; color: #6d858a; font-size: 11px; }
+.wb-composer { padding: 14px 20px 18px; gap: 7px; }
+.wb-composer-top { display: flex; align-items: center; gap: 10px; }
+.wb-composer-top label { font-size: 11px; font-weight: 600; }
+.wb-composer-top select { max-width: 220px; }
+.wb-composer textarea { min-height: 76px; max-height: 180px; }
+.wb-context { align-self: stretch; max-height: none; padding: 0; overflow-y: auto; }
+.wb-evidence-head { display: flex; justify-content: space-between; gap: 8px; padding: 20px; border-bottom: 1px solid #e6edef; }
+.wb-evidence-head p { margin-top: 7px; color: #80919a; font-size: 11px; line-height: 1.6; }
+.wb-context > .wb-notice, .wb-no-source { margin: 16px 20px; padding: 10px 12px; border-radius: 6px; background: #fff7e5; color: #8a6427; font-size: 11px; line-height: 1.6; }
+.wb-source { margin: 0 20px; }
+.wb-source strong { color: #254b59; }
+.wb-source blockquote { max-height: 180px; overflow-y: auto; }
+.wb-related-nodes { display: grid; gap: 8px; padding: 20px; }
+.wb-related-nodes h3 { font-size: 12px; font-weight: 600; }
+.wb-related-nodes button { justify-content: flex-start; }
+.wb-native-context { padding: 18px 20px; font-size: 11px; }
+.wb-native-context pre { max-height: 300px; overflow: auto; }
+.wb-evidence-empty { display: grid; place-items: center; gap: 12px; padding: 70px 25px; text-align: center; color: #8a9ba2; font-size: 12px; }
+.wb-evidence-empty svg { width: 32px; height: 32px; color: #7eaaa8; }
+.wb-drawer-only, .wb-drawer-shade { display: none; }
+@media (max-width: 1220px) { .wb-query-layout { grid-template-columns: 210px minmax(0, 1fr) 300px; } }
+@media (max-width: 980px) {
+  .wb-query-layout { display: block; height: calc(100dvh - 156px); min-height: 580px; }
+  .wb-chat { height: 100%; }
+  .wb-drawer-only { display: inline-flex; }
+  .wb-history, .wb-context { position: fixed; top: 0; bottom: 0; width: min(360px, 88vw); max-height: none; z-index: 91; border-radius: 0; box-shadow: 0 0 40px #0b2e3e33; transition: transform .2s ease; }
+  .wb-history { left: 0; transform: translateX(-105%); }
+  .wb-context { right: 0; transform: translateX(105%); }
+  .wb-history.is-open, .wb-context.is-open { transform: translateX(0); }
+  .wb-drawer-shade { display: block; position: fixed; inset: 0; z-index: 90; background: #0b273a70; }
+}
+@media (max-width: 760px) {
+  .wb-query-layout { height: calc(100dvh - 175px); min-height: 500px; padding-top: 8px; }
+  .wb-chat-head { padding: 9px 10px; }
+  .wb-chat-title p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .wb-chat-tools button { padding-inline: 5px; }
+  .wb-messages { padding: 16px 14px; }
+  .wb-question { max-width: 90%; }
+  .wb-question-actions { opacity: 1; }
+  .wb-composer { padding: 10px 12px; }
+  .wb-composer textarea { min-height: 65px; }
+}
